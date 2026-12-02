@@ -1,0 +1,751 @@
+{
+  "generated_at": "2026-12-02T02:26:53+08:00",
+  "challenges": [
+    {
+      "id": "C2",
+      "title": "AI for Math 论文",
+      "required": [
+        {
+          "label": "paper",
+          "required": true,
+          "raw": "paper.tex"
+        },
+        {
+          "label": "references",
+          "required": true,
+          "raw": "references.bib"
+        },
+        {
+          "label": "AI日志",
+          "required": true,
+          "raw": "AI日志"
+        },
+        {
+          "label": "AAR复盘",
+          "required": true,
+          "raw": "AAR"
+        }
+      ],
+      "manifest_source": "CHALLENGE.md 交付物表",
+      "manifest_missing": false,
+      "pack": "挑战_C2 AI for Math 论文_8ot0ji_完整资料"
+    },
+    {
+      "id": "C2A",
+      "title": "C9：衡量 AGI 的认知能力",
+      "required": [
+        {
+          "label": "方案设计",
+          "required": false,
+          "raw": "proposal.md"
+        },
+        {
+          "label": "AI日志",
+          "required": true,
+          "raw": "AI日志.md"
+        },
+        {
+          "label": "拿来说明",
+          "required": false,
+          "raw": "拿来说明.md"
+        }
+      ],
+      "manifest_source": "CHALLENGE.md 正文文件名片段",
+      "manifest_missing": false,
+      "pack": "挑战_C2A C9：衡量 AGI 的认知能力_tlg70p_完整资料"
+    },
+    {
+      "id": "C2G",
+      "title": "参数高尔夫 —— 极限约束下的语言模型训练",
+      "required": [
+        {
+          "label": "方案设计",
+          "required": false,
+          "raw": "方案草案.md"
+        },
+        {
+          "label": "train_gpt",
+          "required": false,
+          "raw": "train_gpt.py"
+        },
+        {
+          "label": "submission.tar",
+          "required": false,
+          "raw": "submission.tar.gz"
+        },
+        {
+          "label": "submission",
+          "required": false,
+          "raw": "submission.json"
+        },
+        {
+          "label": "logs",
+          "required": false,
+          "raw": "logs/"
+        },
+        {
+          "label": "ablation",
+          "required": false,
+          "raw": "ablation.md"
+        },
+        {
+          "label": "leaderboard",
+          "required": false,
+          "raw": "leaderboard.md"
+        },
+        {
+          "label": "AI日志",
+          "required": true,
+          "raw": "AI日志.md"
+        },
+        {
+          "label": "拿来说明",
+          "required": false,
+          "raw": "拿来说明.md"
+        },
+        {
+          "label": "tech_report",
+          "required": false,
+          "raw": "tech_report.pdf"
+        }
+      ],
+      "manifest_source": "CHALLENGE.md 正文文件名片段",
+      "manifest_missing": false,
+      "pack": "挑战_C2G 参数高尔夫 —— 极限约束下的语言模型训练_b8wyg0_完整资料"
+    },
+    {
+      "id": "C3",
+      "title": "群内高质量参与",
+      "required": [
+        {
+          "label": "AI日志",
+          "required": true,
+          "raw": "AI日志"
+        },
+        {
+          "label": "AAR复盘",
+          "required": true,
+          "raw": "AAR"
+        },
+        {
+          "label": "反思",
+          "required": true,
+          "raw": "反思"
+        }
+      ],
+      "manifest_source": "CHALLENGE.md 交付物表",
+      "manifest_missing": false,
+      "pack": "挑战_C3 群内高质量参与_ez6fae_完整资料"
+    },
+    {
+      "id": "C3C",
+      "title": "双人协作与技能迁移",
+      "required": [
+        {
+          "label": "方案设计",
+          "required": false,
+          "raw": "协作方案.md"
+        },
+        {
+          "label": "技能画像",
+          "required": false,
+          "raw": "技能画像_姓名A.md"
+        },
+        {
+          "label": "教学记录",
+          "required": false,
+          "raw": "教学记录/"
+        },
+        {
+          "label": "学习笔记",
+          "required": false,
+          "raw": "学习笔记_姓名A.md"
+        },
+        {
+          "label": "联合产出",
+          "required": false,
+          "raw": "联合产出/"
+        },
+        {
+          "label": "前后对比",
+          "required": false,
+          "raw": "前后对比.md"
+        },
+        {
+          "label": "AAR复盘",
+          "required": false,
+          "raw": "AAR.md"
+        },
+        {
+          "label": "AI日志",
+          "required": true,
+          "raw": "AI日志.md"
+        }
+      ],
+      "manifest_source": "CHALLENGE.md 正文文件名片段",
+      "manifest_missing": false,
+      "pack": "挑战_C3C 双人协作与技能迁移_0vi5d1_完整资料"
+    },
+    {
+      "id": "C4",
+      "title": "技能分享与传播",
+      "required": [
+        {
+          "label": "技能说明",
+          "required": false,
+          "raw": "skill说明.md"
+        },
+        {
+          "label": "Demo",
+          "required": false,
+          "raw": "demo.mp4"
+        },
+        {
+          "label": "教学说明",
+          "required": false,
+          "raw": "教学说明.md"
+        },
+        {
+          "label": "AI日志",
+          "required": true,
+          "raw": "AI日志.md"
+        }
+      ],
+      "manifest_source": "CHALLENGE.md 正文文件名片段",
+      "manifest_missing": false,
+      "pack": "挑战_C4 技能分享与传播_4cdgor_完整资料"
+    },
+    {
+      "id": "C4A",
+      "title": "技能提交自动评审",
+      "required": [
+        {
+          "label": "方案设计",
+          "required": false,
+          "raw": "方案设计.md"
+        },
+        {
+          "label": "skill-evaluator",
+          "required": false,
+          "raw": "skill-evaluator.skill"
+        },
+        {
+          "label": "评审报告",
+          "required": false,
+          "raw": "评审报告.md"
+        },
+        {
+          "label": "教学说明",
+          "required": false,
+          "raw": "教学说明.md"
+        },
+        {
+          "label": "AI日志",
+          "required": true,
+          "raw": "AI日志.md"
+        },
+        {
+          "label": "拿来说明",
+          "required": false,
+          "raw": "拿来说明.md"
+        }
+      ],
+      "manifest_source": "CHALLENGE.md 正文文件名片段",
+      "manifest_missing": false,
+      "pack": "挑战_C4A 技能提交自动评审_5jvqje_完整资料"
+    },
+    {
+      "id": "C4B",
+      "title": "公众号文章生成技能",
+      "required": [
+        {
+          "label": "wechat-publisher",
+          "required": false,
+          "raw": "wechat-publisher.skill"
+        },
+        {
+          "label": "文章链接",
+          "required": false,
+          "raw": "文章链接.md"
+        },
+        {
+          "label": "文章源文件",
+          "required": false,
+          "raw": "文章源文件.md"
+        },
+        {
+          "label": "output",
+          "required": false,
+          "raw": "output.html"
+        },
+        {
+          "label": "教学说明",
+          "required": false,
+          "raw": "教学说明.md"
+        },
+        {
+          "label": "AI日志",
+          "required": true,
+          "raw": "AI日志.md"
+        },
+        {
+          "label": "拿来说明",
+          "required": false,
+          "raw": "拿来说明.md"
+        }
+      ],
+      "manifest_source": "CHALLENGE.md 正文文件名片段",
+      "manifest_missing": false,
+      "pack": "挑战_C4B 公众号文章生成技能_bp05rs_完整资料"
+    },
+    {
+      "id": "C4C",
+      "title": "作业自动求解与排版",
+      "required": [
+        {
+          "label": "方案设计",
+          "required": false,
+          "raw": "方案设计.md"
+        },
+        {
+          "label": "homework-solver",
+          "required": false,
+          "raw": "homework-solver.skill"
+        },
+        {
+          "label": "作业原件",
+          "required": false,
+          "raw": "作业原件.*"
+        },
+        {
+          "label": "output",
+          "required": false,
+          "raw": "output.pdf"
+        },
+        {
+          "label": "验证报告",
+          "required": false,
+          "raw": "验证报告.md"
+        },
+        {
+          "label": "教学说明",
+          "required": false,
+          "raw": "教学说明.md"
+        },
+        {
+          "label": "AI日志",
+          "required": true,
+          "raw": "AI日志.md"
+        },
+        {
+          "label": "拿来说明",
+          "required": false,
+          "raw": "拿来说明.md"
+        }
+      ],
+      "manifest_source": "CHALLENGE.md 正文文件名片段",
+      "manifest_missing": false,
+      "pack": "挑战_C4C 作业自动求解与排版_k82c4m_完整资料"
+    },
+    {
+      "id": "C4D",
+      "title": "本地大模型 Agent 技能",
+      "required": [
+        {
+          "label": "方案设计",
+          "required": false,
+          "raw": "方案设计.md"
+        },
+        {
+          "label": "agent-skill",
+          "required": false,
+          "raw": "agent-skill/"
+        },
+        {
+          "label": "map",
+          "required": false,
+          "raw": "map.html"
+        },
+        {
+          "label": "截图",
+          "required": true,
+          "raw": "output_screenshots/"
+        },
+        {
+          "label": "验证报告",
+          "required": false,
+          "raw": "验证报告.md"
+        },
+        {
+          "label": "教学说明",
+          "required": false,
+          "raw": "教学说明.md"
+        },
+        {
+          "label": "AI日志",
+          "required": true,
+          "raw": "AI日志.md"
+        },
+        {
+          "label": "拿来说明",
+          "required": false,
+          "raw": "拿来说明.md"
+        }
+      ],
+      "manifest_source": "CHALLENGE.md 正文文件名片段",
+      "manifest_missing": false,
+      "pack": "挑战_C4D 本地大模型 Agent 技能_uzqs9k_完整资料"
+    },
+    {
+      "id": "C5",
+      "title": "GitHub Repository",
+      "required": [
+        {
+          "label": "repo链接",
+          "required": false,
+          "raw": "repo链接.md"
+        },
+        {
+          "label": "截图",
+          "required": false,
+          "raw": "readme截图.png"
+        },
+        {
+          "label": "AI日志",
+          "required": true,
+          "raw": "AI日志.md"
+        },
+        {
+          "label": "拿来说明",
+          "required": false,
+          "raw": "拿来说明.md"
+        }
+      ],
+      "manifest_source": "CHALLENGE.md 正文文件名片段",
+      "manifest_missing": false,
+      "pack": "挑战_C5 GitHub Repository_ihozqu_完整资料"
+    },
+    {
+      "id": "C5A",
+      "title": "GitHub 入门与仓库理解",
+      "required": [
+        {
+          "label": "仓库分析.md`）",
+          "required": false,
+          "raw": "仓库分析.md`），清楚回答："
+        },
+        {
+          "label": "GitHub账号",
+          "required": false,
+          "raw": "GitHub账号.txt"
+        },
+        {
+          "label": "仓库分析",
+          "required": false,
+          "raw": "仓库分析.md"
+        },
+        {
+          "label": "截图",
+          "required": false,
+          "raw": "screenshots/"
+        },
+        {
+          "label": "AAR复盘",
+          "required": false,
+          "raw": "AAR.md"
+        },
+        {
+          "label": "AI日志",
+          "required": true,
+          "raw": "AI日志.md"
+        }
+      ],
+      "manifest_source": "CHALLENGE.md 正文文件名片段",
+      "manifest_missing": false,
+      "pack": "挑战_C5A GitHub 入门与仓库理解_x5c6t1_完整资料"
+    },
+    {
+      "id": "C6",
+      "title": "Web Application",
+      "required": [
+        {
+          "label": "app链接",
+          "required": false,
+          "raw": "app链接.md"
+        },
+        {
+          "label": "Demo",
+          "required": false,
+          "raw": "demo.mp4"
+        },
+        {
+          "label": "repo链接",
+          "required": false,
+          "raw": "repo链接.md"
+        },
+        {
+          "label": "AI日志",
+          "required": true,
+          "raw": "AI日志.md"
+        },
+        {
+          "label": "拿来说明",
+          "required": false,
+          "raw": "拿来说明.md"
+        }
+      ],
+      "manifest_source": "CHALLENGE.md 正文文件名片段",
+      "manifest_missing": false,
+      "pack": "挑战_C6 Web Application_qqqx60_完整资料"
+    },
+    {
+      "id": "C6A",
+      "title": "提交数据仪表盘",
+      "required": [
+        {
+          "label": "方案设计",
+          "required": false,
+          "raw": "方案设计.md"
+        },
+        {
+          "label": "数据包",
+          "required": false,
+          "raw": "data/"
+        },
+        {
+          "label": "网站代码",
+          "required": false,
+          "raw": "dashboard/"
+        },
+        {
+          "label": "Excel报表",
+          "required": false,
+          "raw": "report.xlsx"
+        },
+        {
+          "label": "截图",
+          "required": false,
+          "raw": "screenshots/"
+        },
+        {
+          "label": "教学说明",
+          "required": false,
+          "raw": "教学说明.md"
+        },
+        {
+          "label": "AAR复盘",
+          "required": false,
+          "raw": "AAR.md"
+        },
+        {
+          "label": "AI日志",
+          "required": true,
+          "raw": "AI日志.md"
+        },
+        {
+          "label": "拿来说明",
+          "required": false,
+          "raw": "拿来说明.md"
+        }
+      ],
+      "manifest_source": "CHALLENGE.md 正文文件名片段",
+      "manifest_missing": false,
+      "pack": "挑战_C6A 提交数据仪表盘_w43gy7_完整资料"
+    },
+    {
+      "id": "C7",
+      "title": "内容传播",
+      "required": [
+        {
+          "label": "文章标题",
+          "required": false,
+          "raw": "文章标题.md"
+        },
+        {
+          "label": "截图",
+          "required": false,
+          "raw": "数据截图.png"
+        },
+        {
+          "label": "AI日志",
+          "required": true,
+          "raw": "AI日志.md"
+        },
+        {
+          "label": "拿来说明",
+          "required": false,
+          "raw": "拿来说明.md"
+        }
+      ],
+      "manifest_source": "CHALLENGE.md 正文文件名片段",
+      "manifest_missing": false,
+      "pack": "挑战_C7 内容传播_sfz852_完整资料"
+    },
+    {
+      "id": "C8",
+      "title": "Real-World Project Execution（真实项目落地）",
+      "required": [
+        {
+          "label": "方案设计",
+          "required": false,
+          "raw": "proposal.md"
+        },
+        {
+          "label": "Demo",
+          "required": false,
+          "raw": "demo.*"
+        },
+        {
+          "label": "AI日志",
+          "required": true,
+          "raw": "AI日志.md"
+        },
+        {
+          "label": "拿来说明",
+          "required": false,
+          "raw": "拿来说明.md"
+        },
+        {
+          "label": "AAR复盘",
+          "required": true,
+          "raw": "AAR_W周次.md"
+        },
+        {
+          "label": "产出描述",
+          "required": false,
+          "raw": "W周次_产出描述.*"
+        },
+        {
+          "label": "拿来更新",
+          "required": false,
+          "raw": "W周次_拿来更新.md"
+        }
+      ],
+      "manifest_source": "CHALLENGE.md 正文文件名片段",
+      "manifest_missing": false,
+      "pack": "挑战_C8 Real-World Project Execution（真实项目落地）_7vw0rn_完整资料"
+    },
+    {
+      "id": "C9",
+      "title": "Self-Initiated Project（自驱项目）",
+      "required": [
+        {
+          "label": "方案设计",
+          "required": false,
+          "raw": "proposal.md"
+        },
+        {
+          "label": "mvp",
+          "required": true,
+          "raw": "mvp.*"
+        },
+        {
+          "label": "AI日志",
+          "required": true,
+          "raw": "AI日志.md"
+        },
+        {
+          "label": "拿来说明",
+          "required": false,
+          "raw": "拿来说明.md"
+        },
+        {
+          "label": "AAR复盘",
+          "required": false,
+          "raw": "AAR_W周次.md"
+        },
+        {
+          "label": "产出描述",
+          "required": false,
+          "raw": "W周次_产出描述.*"
+        }
+      ],
+      "manifest_source": "CHALLENGE.md 正文文件名片段",
+      "manifest_missing": false,
+      "pack": "挑战_C9 Self-Initiated Project（自驱项目）_t2892g_完整资料"
+    },
+    {
+      "id": "C10",
+      "title": "Build Your Own Agent（构建你的长期智能体 第二大脑）",
+      "required": [
+        {
+          "label": "architecture",
+          "required": false,
+          "raw": "architecture.md"
+        },
+        {
+          "label": "Demo",
+          "required": false,
+          "raw": "demo.mp4"
+        },
+        {
+          "label": "skills",
+          "required": false,
+          "raw": "skills/"
+        },
+        {
+          "label": "usage_log",
+          "required": false,
+          "raw": "usage_log.md"
+        },
+        {
+          "label": "AAR复盘",
+          "required": false,
+          "raw": "AAR.md"
+        },
+        {
+          "label": "AI日志",
+          "required": true,
+          "raw": "AI日志.md"
+        },
+        {
+          "label": "拿来说明",
+          "required": false,
+          "raw": "拿来说明.md"
+        }
+      ],
+      "manifest_source": "CHALLENGE.md 正文文件名片段",
+      "manifest_missing": false,
+      "pack": "挑战_C10 Build Your Own Agent（构建你的长期智能体 第二大脑）_4cwlrx_完整资料"
+    },
+    {
+      "id": "C10H",
+      "title": "安装并驾驭 Hermes Agent",
+      "required": [
+        {
+          "label": "安装记录",
+          "required": false,
+          "raw": "安装记录.md"
+        },
+        {
+          "label": "Demo",
+          "required": false,
+          "raw": "demo.mp4"
+        },
+        {
+          "label": "配置说明",
+          "required": false,
+          "raw": "配置说明.md"
+        },
+        {
+          "label": "自定义技能",
+          "required": false,
+          "raw": "自定义技能/"
+        },
+        {
+          "label": "AI日志",
+          "required": true,
+          "raw": "AI日志.md"
+        },
+        {
+          "label": "拿来说明",
+          "required": false,
+          "raw": "拿来说明.md"
+        }
+      ],
+      "manifest_source": "CHALLENGE.md 正文文件名片段",
+      "manifest_missing": false,
+      "pack": "挑战_C10H 安装并驾驭 Hermes Agent_rnur5a_完整资料"
+    }
+  ]
+}

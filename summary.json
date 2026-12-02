@@ -1,0 +1,341 @@
+{
+  "generated_at": "2026-12-02T02:26:53+08:00",
+  "scan_root": "C:\\Users\\kk蒂大王a\\Desktop",
+  "kpis": {
+    "students": 2,
+    "challenges_in_library": 19,
+    "challenges_submitted": 9,
+    "records_all": 15,
+    "records_real": 9,
+    "complete": 7,
+    "partial": 2,
+    "missing": 0,
+    "files_scanned": 480,
+    "avg_completeness": 0.933,
+    "ai_log_rate": 1.0,
+    "coverage": 0.474,
+    "manifest_missing_challenges": 0
+  },
+  "students": [
+    "刘衡慧",
+    "刘衡慧&赵艺涵"
+  ],
+  "challenge_ids": [
+    "C2",
+    "C2A",
+    "C2G",
+    "C3",
+    "C3C",
+    "C4",
+    "C4A",
+    "C4B",
+    "C4C",
+    "C4D",
+    "C5",
+    "C5A",
+    "C6",
+    "C6A",
+    "C7",
+    "C8",
+    "C9",
+    "C10",
+    "C10H"
+  ],
+  "by_student": [
+    {
+      "student": "刘衡慧",
+      "records": 8,
+      "complete": 6,
+      "avg_completeness": 0.925,
+      "ai_log_missing": 0,
+      "challenges": [
+        "C2",
+        "C2A",
+        "C2G",
+        "C3",
+        "C4",
+        "C6",
+        "C6A",
+        "C9"
+      ]
+    },
+    {
+      "student": "刘衡慧&赵艺涵",
+      "records": 1,
+      "complete": 1,
+      "avg_completeness": 1.0,
+      "ai_log_missing": 0,
+      "challenges": [
+        "C3C"
+      ]
+    }
+  ],
+  "by_challenge": [
+    {
+      "challenge": "C2",
+      "title": "AI for Math 论文",
+      "submitters": 1,
+      "records": 1,
+      "required_total": 4,
+      "manifest_missing": false,
+      "avg_completeness": 1.0,
+      "missing_count": 0,
+      "missing_labels": []
+    },
+    {
+      "challenge": "C2A",
+      "title": "C9：衡量 AGI 的认知能力",
+      "submitters": 1,
+      "records": 1,
+      "required_total": 3,
+      "manifest_missing": false,
+      "avg_completeness": 1.0,
+      "missing_count": 0,
+      "missing_labels": []
+    },
+    {
+      "challenge": "C2G",
+      "title": "参数高尔夫 —— 极限约束下的语言模型训练",
+      "submitters": 1,
+      "records": 1,
+      "required_total": 10,
+      "manifest_missing": false,
+      "avg_completeness": 0.9,
+      "missing_count": 1,
+      "missing_labels": [
+        "tech_report"
+      ]
+    },
+    {
+      "challenge": "C3",
+      "title": "群内高质量参与",
+      "submitters": 1,
+      "records": 1,
+      "required_total": 3,
+      "manifest_missing": false,
+      "avg_completeness": 1.0,
+      "missing_count": 0,
+      "missing_labels": []
+    },
+    {
+      "challenge": "C3C",
+      "title": "双人协作与技能迁移",
+      "submitters": 1,
+      "records": 1,
+      "required_total": 8,
+      "manifest_missing": false,
+      "avg_completeness": 1.0,
+      "missing_count": 0,
+      "missing_labels": []
+    },
+    {
+      "challenge": "C4",
+      "title": "技能分享与传播",
+      "submitters": 1,
+      "records": 1,
+      "required_total": 4,
+      "manifest_missing": false,
+      "avg_completeness": 1.0,
+      "missing_count": 0,
+      "missing_labels": []
+    },
+    {
+      "challenge": "C4A",
+      "title": "技能提交自动评审",
+      "submitters": 0,
+      "records": 0,
+      "required_total": 6,
+      "manifest_missing": false,
+      "avg_completeness": null,
+      "missing_count": 0,
+      "missing_labels": []
+    },
+    {
+      "challenge": "C4B",
+      "title": "公众号文章生成技能",
+      "submitters": 0,
+      "records": 0,
+      "required_total": 7,
+      "manifest_missing": false,
+      "avg_completeness": null,
+      "missing_count": 0,
+      "missing_labels": []
+    },
+    {
+      "challenge": "C4C",
+      "title": "作业自动求解与排版",
+      "submitters": 0,
+      "records": 0,
+      "required_total": 8,
+      "manifest_missing": false,
+      "avg_completeness": null,
+      "missing_count": 0,
+      "missing_labels": []
+    },
+    {
+      "challenge": "C4D",
+      "title": "本地大模型 Agent 技能",
+      "submitters": 0,
+      "records": 0,
+      "required_total": 8,
+      "manifest_missing": false,
+      "avg_completeness": null,
+      "missing_count": 0,
+      "missing_labels": []
+    },
+    {
+      "challenge": "C5",
+      "title": "GitHub Repository",
+      "submitters": 0,
+      "records": 0,
+      "required_total": 4,
+      "manifest_missing": false,
+      "avg_completeness": null,
+      "missing_count": 0,
+      "missing_labels": []
+    },
+    {
+      "challenge": "C5A",
+      "title": "GitHub 入门与仓库理解",
+      "submitters": 0,
+      "records": 0,
+      "required_total": 6,
+      "manifest_missing": false,
+      "avg_completeness": null,
+      "missing_count": 0,
+      "missing_labels": []
+    },
+    {
+      "challenge": "C6",
+      "title": "Web Application",
+      "submitters": 1,
+      "records": 1,
+      "required_total": 5,
+      "manifest_missing": false,
+      "avg_completeness": 1.0,
+      "missing_count": 0,
+      "missing_labels": []
+    },
+    {
+      "challenge": "C6A",
+      "title": "提交数据仪表盘",
+      "submitters": 1,
+      "records": 1,
+      "required_total": 9,
+      "manifest_missing": false,
+      "avg_completeness": 1.0,
+      "missing_count": 0,
+      "missing_labels": []
+    },
+    {
+      "challenge": "C7",
+      "title": "内容传播",
+      "submitters": 0,
+      "records": 0,
+      "required_total": 4,
+      "manifest_missing": false,
+      "avg_completeness": null,
+      "missing_count": 0,
+      "missing_labels": []
+    },
+    {
+      "challenge": "C8",
+      "title": "Real-World Project Execution（真实项目落地）",
+      "submitters": 0,
+      "records": 0,
+      "required_total": 7,
+      "manifest_missing": false,
+      "avg_completeness": null,
+      "missing_count": 0,
+      "missing_labels": []
+    },
+    {
+      "challenge": "C9",
+      "title": "Self-Initiated Project（自驱项目）",
+      "submitters": 1,
+      "records": 1,
+      "required_total": 6,
+      "manifest_missing": false,
+      "avg_completeness": 0.5,
+      "missing_count": 3,
+      "missing_labels": [
+        "mvp",
+        "产出描述",
+        "方案设计"
+      ]
+    },
+    {
+      "challenge": "C10",
+      "title": "Build Your Own Agent（构建你的长期智能体 第二大脑）",
+      "submitters": 0,
+      "records": 0,
+      "required_total": 7,
+      "manifest_missing": false,
+      "avg_completeness": null,
+      "missing_count": 0,
+      "missing_labels": []
+    },
+    {
+      "challenge": "C10H",
+      "title": "安装并驾驭 Hermes Agent",
+      "submitters": 0,
+      "records": 0,
+      "required_total": 6,
+      "manifest_missing": false,
+      "avg_completeness": null,
+      "missing_count": 0,
+      "missing_labels": []
+    }
+  ],
+  "missing_by_label": [
+    {
+      "label": "tech_report",
+      "count": 1
+    },
+    {
+      "label": "方案设计",
+      "count": 1
+    },
+    {
+      "label": "mvp",
+      "count": 1
+    },
+    {
+      "label": "产出描述",
+      "count": 1
+    }
+  ],
+  "by_source": {
+    "同学提交": 8,
+    "联合提交": 1,
+    "课程参考包": 2,
+    "测试夹具": 4
+  },
+  "insights": [
+    {
+      "title": "AI 日志 9/9 全覆盖，这是最该守住的一条线",
+      "body": "9 条同学提交全部带 AI 日志（覆盖率 100%）。它是最容易被跳过、也最致命的一件——没有它按规则无法评审，其它维度的努力会一起清零。交付前专门跑了一轮补件核对。",
+      "evidence": "has_ai_log 字段统计"
+    },
+    {
+      "title": "可校验提交平均完整度 93%，只剩 2 条未交全",
+      "body": "未交全的记录共缺 4 件，集中在「tech_report、方案设计、mvp」。这几件都不是核心产出，属于「临门一脚」型缺口——补上比重新做一份投入小得多。",
+      "evidence": "missing 字段聚合"
+    },
+    {
+      "title": "100% 的提交集中在 2026-12",
+      "body": "2026-12 出现 9 条提交，全部落在 2 天里。这说明 mtime 在批量整理后塌缩了：它只能回答「有没有交」，不能回答「什么时候交」。要真时间必须接平台接口或提交时登记——这是本项目最诚实的一条口径边界。",
+      "evidence": "mtime 日/月分布"
+    },
+    {
+      "title": "口径边界：混算会让完成率虚高 67%",
+      "body": "挑战库 19 项，实际出现提交 9 项；另有 6 条记录属课程参考包 / 测试夹具。若把它们算成同学提交，记录数会从 9 变 15，完成率与平均完整度一起虚高。页面右上角的口径开关就是把这件事摆在明面上。",
+      "evidence": "manifest_missing 与 source_type"
+    }
+  ],
+  "notes": [
+    "时间口径：submitted_at 取提交单位内文件的最新 mtime（近似），不是平台提交时间。",
+    "来源口径：只有 同学提交/联合提交 计入完成率；课程参考包、测试夹具只展示不计分。",
+    "必交件口径：来自 挑战材料/*/CHALLENGE.md 的 required_deliverables；抽不到清单的挑战只判是否提交。"
+  ]
+}

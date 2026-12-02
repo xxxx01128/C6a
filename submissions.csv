@@ -1,0 +1,16 @@
+﻿record_id,student,challenge,source_type,status,completeness,required_present,required_total,file_count,submitted_at,missing,path
+刘衡慧__C2,刘衡慧,C2,同学提交,complete,1.0,4,4,8,2026-12-02T00:05:51+08:00,,C2_AI4Math_论文交付
+刘衡慧__C2A,刘衡慧,C2A,同学提交,complete,1.0,3,3,3,2026-12-01T22:44:14+08:00,,C2A_C9_交付/C2A
+刘衡慧__C2G,刘衡慧,C2G,同学提交,partial,0.9,9,10,301,2026-12-01T23:41:36+08:00,tech_report,C2G_刘衡慧_交付
+刘衡慧__C3,刘衡慧,C3,同学提交,complete,1.0,3,3,6,2026-12-01T23:22:41+08:00,,C3_群内高质量参与_刘衡慧_交付
+刘衡慧&赵艺涵__C3C,刘衡慧&赵艺涵,C3C,联合提交,complete,1.0,8,8,41,2026-12-02T01:43:53+08:00,,C3C_刘衡慧_赵艺涵_交付
+skill-explainer__C4,skill-explainer（参考包）,C4,课程参考包,partial,0.25,1,4,1,2026-12-01T22:09:57+08:00,Demo / 教学说明 / AI日志,C4A_work/真实样本/skill-explainer_C4_参考技能包
+wechat-doc-mapper__C4,wechat-doc-mapper（参考包）,C4,课程参考包,partial,0.25,1,4,1,2026-12-01T22:09:57+08:00,Demo / 教学说明 / AI日志,C4A_work/真实样本/wechat-doc-mapper_C4_参考技能包
+刘衡慧__C4,刘衡慧,C4,同学提交,complete,1.0,4,4,33,2026-12-01T23:18:24+08:00,,C4A_work/真实样本/刘衡慧_C4_交付
+李雷__C4,李雷（测试样本）,C4,测试夹具,partial,0.5,2,4,3,2026-12-01T23:33:08+08:00,Demo / AI日志,C4A_work/_verify_extract/c4-skill-evaluator/tests/fixtures/李雷_C4_部分提交
+王五__C4,王五（测试样本）,C4,测试夹具,partial,0.5,2,4,4,2026-12-01T23:33:08+08:00,教学说明 / AI日志,C4A_work/_verify_extract/c4-skill-evaluator/tests/fixtures/王五_C4_硬编码提交
+赵六__C4,赵六（测试样本）,C4,测试夹具,complete,1.0,4,4,5,2026-12-01T23:33:08+08:00,,C4A_work/_verify_extract/c4-skill-evaluator/tests/fixtures/赵六_C4_空壳提交
+韩梅梅__C4,韩梅梅（测试样本）,C4,测试夹具,complete,1.0,4,4,6,2026-12-01T23:33:08+08:00,,C4A_work/_verify_extract/c4-skill-evaluator/tests/fixtures/韩梅梅_C4_高质量提交
+刘衡慧__C6,刘衡慧,C6,同学提交,complete,1.0,5,5,35,2026-12-02T01:38:06+08:00,,刘衡慧_C6_交付
+刘衡慧__C6A,刘衡慧,C6A,同学提交,complete,1.0,9,9,21,2026-12-02T02:26:12+08:00,,刘衡慧_C6A_交付
+刘衡慧__C9,刘衡慧,C9,同学提交,partial,0.5,3,6,32,2026-12-02T00:44:38+08:00,方案设计 / mvp / 产出描述,C2A_C9_交付/C9

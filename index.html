@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Elite 20 提交数据仪表盘 · C6A</title>
+<!--
+  单文件静态仪表盘：零依赖、零构建、双击即可打开（数据由 dashboard-data.js 注入）。
+  数据管线：scripts/scan_submissions.py → 刘衡慧_C6A_data/*.json → 本页
+  口径：完成率只统计「同学提交 / 联合提交」；参考包与测试夹具通过右上角开关单独查看。
+-->
+<style>
+  :root{
+    --navy:#141c30; --navy-2:#1e2944; --ink:#1c2434; --muted:#6b7488;
+    --line:#e6e9f0; --bg:#f4f6fb; --card:#fff;
+    --brand:#3b6ef6; --brand-soft:#e8eeff;
+    --ok:#1f9254; --ok-bg:#e6f6ec;
+    --warn:#b7791f; --warn-bg:#fff6e0;
+    --bad:#c0392b; --bad-bg:#fdecea;
+    --none:#8a92a6; --none-bg:#f0f2f6;
+    --shadow:0 1px 2px rgba(20,28,48,.06),0 8px 24px rgba(20,28,48,.06);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"PingFang SC","Microsoft YaHei",-apple-system,"Segoe UI",sans-serif;
+    background:var(--bg); color:var(--ink); font-size:14px; line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1280px;margin:0 auto;padding:0 28px}
+
+  /* ---------- 顶栏 ---------- */
+  header{
+    background:radial-gradient(1200px 400px at 15% -20%,#33518f 0%,transparent 60%),linear-gradient(180deg,#141c30,#1a2340);
+    color:#fff; padding:26px 0 54px; border-bottom:1px solid #0e1524;
+  }
+  .brand-row{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;flex-wrap:wrap}
+  .brand small{display:block;letter-spacing:.24em;font-size:11px;color:#8fa2c9;margin-bottom:6px}
+  .brand h1{margin:0;font-size:26px;font-weight:700;letter-spacing:.01em}
+  .brand p{margin:8px 0 0;color:#a9b7d4;font-size:12.5px;max-width:640px}
+  .head-tools{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+  .stamp{font-size:11.5px;color:#8fa2c9;text-align:right}
+  .scope{display:flex;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:3px;gap:2px}
+  .scope button{
+    border:0;background:transparent;color:#c7d2e8;font-size:12px;padding:6px 12px;border-radius:8px;cursor:pointer;font-family:inherit;
+  }
+  .scope button.on{background:#fff;color:var(--navy);font-weight:600}
+
+  /* ---------- KPI ---------- */
+  .kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin:-34px 0 0;position:relative;z-index:2}
+  .kpi{background:var(--card);border-radius:14px;padding:16px 16px 14px;box-shadow:var(--shadow);border:1px solid var(--line)}
+  .kpi .k{font-size:11.5px;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+  .kpi .v{font-size:26px;font-weight:700;margin-top:6px;font-variant-numeric:tabular-nums}
+  .kpi .v small{font-size:13px;font-weight:500;color:var(--muted);margin-left:3px}
+  .kpi .bar{height:4px;border-radius:4px;background:#eceff5;margin-top:10px;overflow:hidden}
+  .kpi .bar i{display:block;height:100%;border-radius:4px;background:var(--brand)}
+  .kpi .hint{font-size:11px;color:var(--muted);margin-top:7px}
+  .tag{font-size:10.5px;padding:2px 7px;border-radius:6px;background:var(--brand-soft);color:#2a55c9;font-weight:600}
+  .tag.warn{background:var(--warn-bg);color:var(--warn)}
+
+  /* ---------- 版块 ---------- */
+  section{margin:26px 0}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:12px}
+  .sec-head h2{margin:0;font-size:17px;font-weight:700;letter-spacing:.01em}
+  .sec-head h2 em{font-style:normal;color:var(--muted);font-weight:500;font-size:12px;margin-left:10px}
+  .sec-head .hint{font-size:11.5px;color:var(--muted)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:20px}
+
+  /* ---------- 洞察 ---------- */
+  .insights{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .insight{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow)}
+  .insight h3{margin:0 0 8px;font-size:14.5px;font-weight:700}
+  .insight p{margin:0;color:#46506a;font-size:13px}
+  .insight .ev{display:inline-block;margin-top:10px;font-size:11px;color:#5b6b90;background:#f2f5fc;border:1px solid #e3e9f7;border-radius:6px;padding:3px 8px}
+  .insight .ev::before{content:"依据 · ";color:#93a1c2}
+
+  /* ---------- 矩阵 ---------- */
+  .matrix-wrap{overflow:auto}
+  table.matrix{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px}
+  table.matrix th,table.matrix td{padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+  table.matrix thead th{
+    position:sticky;top:0;background:#fbfcfe;color:#3a4460;font-weight:600;font-size:11.5px;text-align:left;z-index:3;border-bottom:1px solid var(--line)
+  }
+  table.matrix td.name{font-weight:600}
+  table.matrix tbody tr:hover{background:#fafbff}
+  .cell-status{
+    display:inline-flex;align-items:center;gap:5px;min-width:86px;justify-content:center;
+    padding:5px 9px;border-radius:8px;font-size:11.5px;font-weight:600;cursor:pointer;border:1px solid transparent;
+  }
+  .cell-status.complete{background:var(--ok-bg);color:var(--ok);border-color:#c9ecd6}
+  .cell-status.partial{background:var(--warn-bg);color:var(--warn);border-color:#f2e0b3}
+  .cell-status.missing{background:var(--bad-bg);color:var(--bad);border-color:#f7cfc9}
+  .cell-status.submitted{background:var(--brand-soft);color:#2a55c9;border-color:#d2deff}
+  .cell-status.none{background:var(--none-bg);color:var(--none);border-color:transparent;cursor:default}
+  .cell-status:hover:not(.none){filter:brightness(.97);box-shadow:0 1px 0 rgba(0,0,0,.04)}
+  .mini{display:flex;align-items:center;gap:8px;min-width:120px}
+  .mini .track{flex:1;height:6px;background:#eceff5;border-radius:6px;overflow:hidden}
+  .mini .track i{display:block;height:100%;background:var(--brand)}
+  .mini span{font-variant-numeric:tabular-nums;color:#4a5570;font-size:11.5px;min-width:34px;text-align:right}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin-top:12px}
+  .legend b{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+  .missing-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+  .chip{font-size:11px;padding:2px 7px;border-radius:6px;background:var(--bad-bg);color:var(--bad);border:1px solid #f7cfc9;cursor:pointer}
+  .chip.blue{background:var(--brand-soft);color:#2a55c9;border-color:#d2deff}
+  .chip.gray{background:var(--none-bg);color:#59617a;border-color:#e2e5ec;cursor:default}
+
+  /* ---------- 图表区 ---------- */
+  .charts{display:grid;grid-template-columns:1.25fr .75fr;gap:16px}
+  .chart-title{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+  .chart-title h3{margin:0;font-size:14.5px}
+  .chart-title span{font-size:11.5px;color:var(--muted)}
+  .hbars{display:flex;flex-direction:column;gap:11px}
+  .hbar{display:grid;grid-template-columns:104px 1fr 46px;align-items:center;gap:10px}
+  .hbar .lbl{font-size:12px;color:#414b66;font-weight:600}
+  .hbar .track{height:10px;border-radius:6px;background:#f0f2f7;overflow:hidden}
+  .hbar .track i{display:block;height:100%;background:linear-gradient(90deg,#ff9f43,#e8663d);border-radius:6px}
+  .hbar .num{font-size:12px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+  .empty{color:var(--muted);font-size:12.5px;padding:18px 0;text-align:center}
+
+  /* 环形图 */
+  .donut{display:flex;gap:18px;align-items:center}
+  .donut svg{width:150px;height:150px;flex:none}
+  .donut .lg{display:flex;flex-direction:column;gap:9px;font-size:12px;flex:1}
+  .donut .lg div{display:flex;align-items:center;gap:8px;justify-content:space-between}
+  .donut .lg .lk{display:flex;align-items:center;gap:7px;color:#3d4762}
+  .donut .lg b{display:inline-block;width:9px;height:9px;border-radius:50%}
+  .donut .lg .lv{color:var(--muted);font-variant-numeric:tabular-nums}
+
+  /* ---------- 表格 ---------- */
+  .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+  .search{flex:1;min-width:180px;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:0 12px;height:38px}
+  .search input{border:0;outline:0;flex:1;font:inherit;background:transparent;color:var(--ink)}
+  .search svg{width:15px;height:15px;fill:#98a1b5}
+  select,.btn{
+    height:38px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:0 12px;font:inherit;color:#37405c;cursor:pointer
+  }
+  .btn:hover{border-color:#cfd6e6}
+  .tabs{display:flex;gap:6px}
+  .tabs button{border:1px solid var(--line);background:#fff;border-radius:9px;height:34px;padding:0 12px;font:inherit;font-size:12.5px;color:#4b5573;cursor:pointer}
+  .tabs button.on{background:var(--navy-2);border-color:var(--navy-2);color:#fff;font-weight:600}
+  table.list{width:100%;border-collapse:collapse;font-size:12.5px;table-layout:fixed}
+  table.list th{text-align:left;font-size:11.5px;color:#616b84;font-weight:600;padding:9px 10px;border-bottom:1px solid var(--line);background:#fbfcfe;white-space:nowrap}
+  table.list td{padding:9px 10px;border-bottom:1px solid #f0f2f7;vertical-align:middle;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  table.list tbody tr{cursor:pointer}
+  table.list tbody tr:hover{background:#fafbff}
+  table.list td.num{text-align:right;font-variant-numeric:tabular-nums}
+  .pill{display:inline-block;padding:3px 8px;border-radius:7px;font-size:11px;font-weight:600}
+  .pill.complete{background:var(--ok-bg);color:var(--ok)}
+  .pill.partial{background:var(--warn-bg);color:var(--warn)}
+  .pill.missing{background:var(--bad-bg);color:var(--bad)}
+  .pill.submitted{background:var(--brand-soft);color:#2a55c9}
+  .src{font-size:10.5px;color:#8a92a6}
+  .muted{color:var(--muted)}
+
+  /* ---------- 抽屉 ---------- */
+  .scrim{position:fixed;inset:0;background:rgba(14,20,34,.42);opacity:0;pointer-events:none;transition:.2s;z-index:40}
+  .scrim.on{opacity:1;pointer-events:auto}
+  .drawer{
+    position:fixed;top:0;right:0;height:100%;width:520px;max-width:92vw;background:#fff;z-index:50;
+    transform:translateX(102%);transition:transform .26s cubic-bezier(.22,.8,.3,1);box-shadow:-24px 0 60px rgba(20,28,48,.16);
+    display:flex;flex-direction:column
+  }
+  .drawer.on{transform:none}
+  .drawer .dh{padding:20px 22px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .drawer .dh h3{margin:0;font-size:18px}
+  .drawer .dh p{margin:6px 0 0;font-size:12px;color:var(--muted)}
+  .drawer .close{border:0;background:#f2f4f9;width:32px;height:32px;border-radius:9px;cursor:pointer;font-size:16px;color:#5a637c}
+  .drawer .db{padding:18px 22px 40px;overflow-y:auto;overflow-x:hidden}
+  .drawer .grp{margin-bottom:20px}
+  .drawer .grp h4{margin:0 0 10px;font-size:13px;color:#4a5470;display:flex;justify-content:space-between;align-items:center}
+  .filelist{display:flex;flex-direction:column;gap:1px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .filelist a{display:flex;justify-content:space-between;gap:12px;padding:8px 11px;font-size:12px;text-decoration:none;color:#333c57;background:#fff;min-width:0}
+  .filelist a > :first-child{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .filelist a:nth-child(even){background:#fbfcfd}
+  .filelist a:hover{background:#f2f6ff;color:#1e46b8}
+  .filelist a.miss{color:#c0392b;background:#fdf4f3}
+  .filelist a span{color:#98a1b5;font-size:11px;flex:none}
+  .kv{display:grid;grid-template-columns:86px 1fr;gap:8px 12px;font-size:12.5px;color:#3b4460}
+  .kv b{color:#7b849c;font-weight:600}
+  .drawer .pathbox{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;background:#f6f8fc;border:1px solid var(--line);border-radius:8px;padding:9px 10px;word-break:break-all;color:#3c465f}
+  .drawer .openbtn{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:12px;color:#2a55c9;text-decoration:none;background:var(--brand-soft);border:1px solid #d2deff;border-radius:8px;padding:6px 10px}
+
+  /* ---------- 页脚 ---------- */
+  footer{border-top:1px solid var(--line);margin-top:34px;padding:22px 0 40px;color:#78819a;font-size:12px}
+  footer ol{margin:8px 0 0;padding-left:18px}
+  footer li{margin:4px 0}
+  .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:#141c30;color:#fff;padding:10px 16px;border-radius:10px;font-size:12.5px;opacity:0;pointer-events:none;transition:.22s;z-index:60}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:1080px){
+    .kpis{grid-template-columns:repeat(3,1fr)}
+    .charts{grid-template-columns:1fr}
+    .insights{grid-template-columns:1fr}
+  }
+  @media (max-width:680px){
+    .kpis{grid-template-columns:repeat(2,1fr)}
+    .wrap{padding:0 16px}
+    .brand h1{font-size:21px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand-row">
+      <div class="brand">
+        <small>ELITE&nbsp;20&nbsp;·&nbsp;SUBMISSION&nbsp;DASHBOARD</small>
+        <h1>提交数据仪表盘</h1>
+        <p>把散落在桌面/群文件里的提交，变成可浏览、可筛选、可追踪的一张网。数据由 <b>scan_submissions.py</b> 自动扫描生成，本页零依赖、离线可开。</p>
+      </div>
+      <div class="head-tools">
+        <div class="scope" role="group" aria-label="口径切换">
+          <button id="scopeReal" class="on" data-scope="real">只看同学提交</button>
+          <button id="scopeAll" data-scope="all">含参考包/测试样本</button>
+        </div>
+        <div class="stamp" id="stamp">—</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="kpis" id="kpis"></div>
+
+  <section>
+    <div class="sec-head">
+      <h2>从数据里能读出的四件事 <em>每条都挂着数字依据，不是感觉</em></h2>
+      <span class="hint">自动生成 · 口径切换后同步刷新</span>
+    </div>
+    <div class="insights" id="insights"></div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>学生 × 挑战 全量矩阵 <em>19 个挑战定义 · 点击任一格看提交明细</em></h2>
+      <span class="hint">灰 = 未提交（缺口已量化）</span>
+    </div>
+    <div class="card matrix-wrap">
+      <table class="matrix" id="matrix"></table>
+      <div class="legend">
+        <span><b style="background:#1f9254"></b>✅ 完整：必交件齐全</span>
+        <span><b style="background:#b7791f"></b>⚠️ 部分：有提交但缺件</span>
+        <span><b style="background:#c0392b"></b>❌ 缺失：目录为空</span>
+        <span><b style="background:#3b6ef6"></b>📄 已提交（该挑战无必交件清单）</span>
+        <span><b style="background:#8a92a6"></b>— 未提交</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="charts">
+    <div class="card">
+      <div class="chart-title">
+        <h3>缺件分布：谁在拖后腿</h3>
+        <span>按交付项聚合 · 只统计不完整记录</span>
+      </div>
+      <div class="hbars" id="missingBars"></div>
+    </div>
+    <div class="card">
+      <div class="chart-title">
+        <h3>来源构成</h3>
+        <span>口径可见</span>
+      </div>
+      <div class="donut" id="donut"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>待补清单 <em>按「补一件最划算」排序，而不是按时间</em></h2>
+      <span class="hint" id="gapHint"></span>
+    </div>
+    <div class="card">
+      <div id="tasks"></div>
+      <div style="margin-top:16px">
+        <div class="muted" style="font-size:12px;margin-bottom:8px">挑战库里还没有任何提交的挑战（缺口已量化，上报时可直接引用）</div>
+        <div class="missing-chips" id="gapChips"></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>提交记录 <em>可搜索 / 排序 / 筛选</em></h2>
+      <span class="hint" id="listCount"></span>
+    </div>
+    <div class="card">
+      <div class="toolbar">
+        <div class="search">
+          <svg viewBox="0 0 24 24"><path d="M10 2a8 8 0 105.3 14.1l5.4 5.4 1.4-1.4-5.4-5.4A8 8 0 0010 2zm0 2a6 6 0 110 12 6 6 0 010-12z"/></svg>
+          <input id="q" placeholder="搜索学生 / 挑战 / 文件名 / 路径…" autocomplete="off" />
+        </div>
+        <select id="fChallenge"></select>
+        <select id="fStatus">
+          <option value="">全部状态</option>
+          <option value="complete">✅ 完整</option>
+          <option value="partial">⚠️ 部分</option>
+          <option value="missing">❌ 缺失</option>
+          <option value="submitted">📄 已提交</option>
+        </select>
+        <div class="tabs" role="group" aria-label="排序">
+          <button class="on" data-sort="time">按时间</button>
+          <button data-sort="completeness">按完整度</button>
+          <button data-sort="challenge">按挑战</button>
+        </div>
+      </div>
+      <table class="list" id="table">
+        <thead><tr>
+          <th>学生</th><th>挑战</th><th>状态</th><th>完整度</th><th>必交件</th><th>文件</th><th>提交时间（近似）</th><th>缺失交付项</th><th>路径</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="empty" id="tableEmpty" style="display:none">没有匹配的记录</div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <b>口径说明（评审最容易出问题的三个地方）</b>
+    <ol>
+      <li><b>来源口径</b>：只有「同学提交 / 联合提交」计入完成率；「课程参考包 / 测试夹具」只展示不计分——混算会让完成率虚高。</li>
+      <li><b>时间口径</b>：提交时间取该提交单位内文件的最新修改时间（mtime），是近似值，不是平台提交时间，只适合看趋势。</li>
+      <li><b>必交件口径</b>：来自 <code>挑战材料/*/CHALLENGE.md</code> 的 required_deliverables 清单；抽不到清单的挑战只判「是否提交」，不硬判「是否交全」。</li>
+    </ol>
+    <p class="muted" id="footNote" style="margin-top:14px"></p>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="dh">
+    <div><h3 id="dTitle">—</h3><p id="dSub">—</p></div>
+    <button class="close" id="dClose" aria-label="关闭">×</button>
+  </div>
+  <div class="db" id="dBody"></div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script src="dashboard-data.js"></script>
+<script>
+(function(){
+  "use strict";
+  function ck(c){const m=/^C(\d+)([A-Z]*)$/.exec(c||"");return m?String(+m[1]).padStart(3,"0")+m[2]:String(c||"");}
+  const DATA = window.DASHBOARD_DATA || {records:[],challenges:[],summary:{}};
+  const RECORDS = DATA.records || [];
+  const CHALLENGES = DATA.challenges || [];
+  const SUMMARY = DATA.summary || {kpis:{},insights:[],notes:[]};
+  const REAL = ["同学提交","联合提交"];
+  const LABEL = {complete:"✅ 完整",partial:"⚠️ 部分",missing:"❌ 缺失",submitted:"📄 已提交"};
+  const SRC_COLOR = {"同学提交":"#3b6ef6","联合提交":"#7c5cff","课程参考包":"#f0a336","测试夹具":"#b9c0cf"};
+  const SRC_DESC = {"同学提交":"个人独立交付目录","联合提交":"双人联合提交","课程参考包":"课程参考技能包（不计分）","测试夹具":"C4A 自测样本（不计分）"};
+  const NICE = {"tech_report":"技术报告","mvp":"MVP 产物","app链接":"网站链接","repo链接":"仓库链接","产出描述":"周次产出描述","skill说明":"技能说明","Demo":"Demo"};
+
+  const state = { scope:"real", q:"", challenge:"", status:"", sort:"time" };
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s==null?"":s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+  /* ---------- 数据切片 ---------- */
+  function scoped(){
+    return state.scope==="all" ? RECORDS.slice() : RECORDS.filter(r=>REAL.includes(r.source_type));
+  }
+  function isReal(r){ return REAL.includes(r.source_type); }
+
+  /* ---------- KPI ---------- */
+  function renderKpis(){
+    const recs = scoped();
+    const real = recs.filter(isReal);
+    const k = SUMMARY.kpis;
+    const checked = real.filter(r=>r.required_total>0);
+    const complete = checked.filter(r=>r.status==="complete").length;
+    const avg = checked.length ? checked.reduce((a,r)=>a+(r.completeness||0),0)/checked.length : 0;
+    const logRate = real.length ? real.filter(r=>r.has_ai_log).length/real.length : 0;
+    const subCh = new Set(real.map(r=>r.challenge)).size;
+    const totalCh = CHALLENGES.length;
+    const card = (title,val,unit,hint,bar,tag)=>`
+      <div class="kpi">
+        <div class="k"><span>${title}</span>${tag?`<span class="tag ${tag.cls||""}">${tag.text}</span>`:""}</div>
+        <div class="v">${val}${unit?`<small>${unit}</small>`:""}</div>
+        ${bar!=null?`<div class="bar"><i style="width:${Math.max(0,Math.min(100,bar*100))}%"></i></div>`:""}
+        <div class="hint">${hint}</div>
+      </div>`;
+    $("#kpis").innerHTML = [
+      card("学生", new Set(real.map(r=>r.student)).size, "人", "本机可见档案；班级群文件不可达已列入缺口", null, {text:"口径",cls:""}),
+      card("挑战定义", totalCh, "项", `已出现提交 ${subCh} 项 · 覆盖率 ${(subCh/totalCh*100).toFixed(0)}%`, subCh/totalCh),
+      card("提交记录", recs.length, "条", `其中同学提交 ${real.length} 条，参考/测试 ${recs.length-real.length} 条`, null),
+      card("完整提交", `${complete}/${checked.length}`, "", "必交件齐全的记录占比", checked.length?complete/checked.length:0),
+      card("平均完整度", (avg*100).toFixed(0), "%", "可校验记录的必交件平均覆盖率", avg),
+      card("AI 日志覆盖", (logRate*100).toFixed(0), "%", "缺 AI 日志 = 无法评审，最致命", logRate, {text:logRate<1?"待补":"达标",cls:logRate<1?"warn":""})
+    ].join("");
+    $("#stamp").innerHTML = `数据生成 ${esc((DATA.meta&&DATA.meta.generated_at||"").replace("T"," ").slice(0,16))}<br>扫描根 ${esc(DATA.meta&&DATA.meta.scan_root||"")}`;
+    $("#footNote").textContent = `共扫描 ${(DATA.meta&&DATA.meta.notes)?"":""}${k.files_scanned||0} 个文件 · 数据版本 ${esc(DATA.meta&&DATA.meta.version||"1.0")} · 每次运行 scripts/scan_submissions.py 即全量刷新`;
+  }
+
+  /* ---------- 洞察 ---------- */
+  function renderInsights(){
+    const list = SUMMARY.insights || [];
+    $("#insights").innerHTML = list.map(i=>`
+      <div class="insight">
+        <h3>${esc(i.title)}</h3>
+        <p>${esc(i.body)}</p>
+        <span class="ev">${esc(i.evidence)}</span>
+      </div>`).join("");
+  }
+
+  /* ---------- 矩阵 ---------- */
+  function renderMatrix(){
+    const recs = scoped();
+    const students = [...new Set(recs.map(r=>r.student))];
+    const byKey = new Map(recs.map(r=>[r.student+"||"+r.challenge,r]));
+    const rows = CHALLENGES.map(c=>{
+      const cells = students.map(s=>{
+        const r = byKey.get(s+"||"+c.id);
+        if(!r) return `<td><span class="cell-status none">— 未提交</span></td>`;
+        return `<td><span class="cell-status ${r.status}" data-student="${esc(s)}" data-challenge="${esc(c.id)}" title="点击查看明细">${LABEL[r.status]}</span></td>`;
+      }).join("");
+      const rs = recs.filter(r=>r.challenge===c.id && isReal(r));
+      const checked = rs.filter(r=>r.required_total>0);
+      const avg = checked.length ? checked.reduce((a,r)=>a+(r.completeness||0),0)/checked.length : null;
+      const mini = avg==null ? `<span class="muted">—</span>` : `
+        <div class="mini"><div class="track"><i style="width:${avg*100}%"></i></div><span>${(avg*100).toFixed(0)}%</span></div>`;
+      return `<tr>
+        <td class="name">${esc(c.id)}</td>
+        <td>${esc(c.title)}<div class="muted" style="font-size:11px">必交 ${c.required.length} 件 · ${esc(c.manifest_source)}</div></td>
+        ${cells}
+        <td class="num">${rs.length}/${students.filter(s=>REAL.includes((byKey.get(s+"||"+c.id)||{}).source_type)).length||students.length}</td>
+        <td>${mini}</td>
+      </tr>`;
+    }).join("");
+    $("#matrix").innerHTML = `
+      <thead><tr>
+        <th style="width:70px">挑战</th><th>标题 / 必交件</th>
+        ${students.map(s=>`<th style="width:112px">${esc(s)}</th>`).join("")}
+        <th style="width:78px">提交</th><th style="width:130px">平均完整度</th>
+      </tr></thead><tbody>${rows}</tbody>`;
+    document.querySelectorAll(".cell-status[data-student]").forEach(el=>{
+      el.addEventListener("click",()=>openRecord(el.dataset.student, el.dataset.challenge));
+    });
+  }
+
+  /* ---------- 缺件条形 ---------- */
+  function renderMissing(){
+    const recs = scoped().filter(isReal);
+    const agg = new Map();
+    recs.forEach(r=>(r.missing||[]).forEach(m=>agg.set(m,(agg.get(m)||0)+1)));
+    const rows = [...agg.entries()].sort((a,b)=>b[1]-a[1]).slice(0,10);
+    if(!rows.length){ $("#missingBars").innerHTML = `<div class="empty">当前口径下没有缺件，全部齐活 🎉</div>`; return; }
+    const max = rows[0][1];
+    $("#missingBars").innerHTML = rows.map(([label,n])=>`
+      <div class="hbar">
+        <div class="lbl" title="${esc(label)}">${esc(NICE[label]||label)}</div>
+        <div class="track"><i style="width:${n/max*100}%"></i></div>
+        <div class="num">${n} 条</div>
+      </div>`).join("") +
+      `<div class="muted" style="font-size:11px;margin-top:6px">缺件次数（可多条记录重复计）· 优先补 Top3 性价比最高</div>`;
+  }
+
+  /* ---------- 来源环形 ---------- */
+  function renderDonut(){
+    const counts = {};
+    RECORDS.forEach(r=>counts[r.source_type]=(counts[r.source_type]||0)+1);
+    const total = RECORDS.length || 1;
+    let acc = 0;
+    const arcs = Object.keys(counts).map(k=>{
+      const v = counts[k], frac = v/total;
+      const a0 = acc*2*Math.PI - Math.PI/2, a1 = (acc+frac)*2*Math.PI - Math.PI/2;
+      acc += frac;
+      const R = 62, r = 38;
+      const p = (rad,a)=>`${(75+rad*Math.cos(a)).toFixed(2)} ${(75+rad*Math.sin(a)).toFixed(2)}`;
+      if(frac > .999) return `<circle cx="75" cy="75" r="50" fill="${SRC_COLOR[k]||"#ccc"}"/>`;
+      return `<path d="M ${p(R,a0)} A ${R} ${R} 0 0 1 ${p(R,a1)} L ${p(r,a1)} A ${r} ${r} 0 0 0 ${p(r,a0)} Z" fill="${SRC_COLOR[k]||"#ccc"}"/>`;
+    }).join("");
+    $("#donut").innerHTML = `
+      <svg viewBox="0 0 150 150">${arcs}<text x="75" y="71" text-anchor="middle" font-size="15" font-weight="700" fill="#1c2434">${total}</text>
+      <text x="75" y="89" text-anchor="middle" font-size="10" fill="#8a92a6">条记录</text></svg>
+      <div class="lg">${Object.keys(counts).map(k=>`
+        <div><span class="lk"><b style="background:${SRC_COLOR[k]||"#ccc"}"></b>${esc(k)}</span><span class="lv">${counts[k]} · ${(counts[k]/total*100).toFixed(0)}%</span></div>
+        <div class="muted" style="font-size:10.5px;margin:-4px 0 2px 16px">${esc(SRC_DESC[k]||"")}</div>`).join("")}</div>`;
+  }
+
+  /* ---------- 待补清单 ---------- */
+  function renderTasks(){
+    const recs = scoped().filter(r=>isReal(r) && (r.missing||[]).length);
+    recs.sort((a,b)=>("AI日志" in b.missing)-(("AI日志" in a.missing)) || a.missing.length-b.missing.length);
+    const rows = recs.map(r=>{
+      const must = "AI日志" in r.missing;
+      const pri = must ? `<span class="pill missing">高</span>` : `<span class="pill partial">中</span>`;
+      const advise = must
+        ? `先补 AI 日志（无此项无法评审）${r.missing.length>1?"，再补 "+r.missing.filter(m=>m!=="AI日志").slice(0,3).join("、"):""}`
+        : `补齐 ${r.missing.slice(0,3).join("、")}${r.missing.length>3?" 等 "+r.missing.length+" 件":""}`;
+      return `<tr data-s="${esc(r.student)}" data-c="${esc(r.challenge)}">
+        <td>${pri}</td><td><b>${esc(r.student)}</b></td><td><b>${esc(r.challenge)}</b></td>
+        <td>${esc(advise)}</td>
+        <td class="num">${r.completeness==null?"—":(r.completeness*100).toFixed(0)+"%"} → 100%</td>
+      </tr>`;
+    }).join("");
+    $("#tasks").innerHTML = recs.length ? `
+      <table class="list" style="width:100%"><thead><tr><th style="width:56px">优先级</th><th style="width:120px">学生</th><th style="width:72px">挑战</th><th>补件动作</th><th style="width:140px">补齐后</th></tr></thead><tbody>${rows}</tbody></table>` :
+      `<div class="empty">当前口径下无待补项</div>`;
+    document.querySelectorAll("#tasks tbody tr").forEach(tr=>tr.addEventListener("click",()=>openRecord(tr.dataset.s,tr.dataset.c)));
+
+    const sub = new Set(scoped().filter(isReal).map(r=>r.challenge));
+    const gaps = CHALLENGES.filter(c=>!sub.has(c.id));
+    $("#gapHint").textContent = `${CHALLENGES.length} 个挑战中 ${gaps.length} 个零提交`;
+    $("#gapChips").innerHTML = gaps.length
+      ? gaps.map(c=>`<span class="chip gray" title="${esc(c.title)}">${esc(c.id)} ${esc(c.title.slice(0,10))}</span>`).join("")
+      : `<span class="muted">无缺口</span>`;
+  }
+
+  /* ---------- 表格 ---------- */
+  function tableRows(){
+    let recs = scoped().filter(r=>{
+      if(state.challenge && r.challenge!==state.challenge) return false;
+      if(state.status && r.status!==state.status) return false;
+      if(state.q){
+        const hay = (r.student+" "+r.challenge+" "+r.path+" "+r.files.map(f=>f.filename).join(" ")).toLowerCase();
+        if(!hay.includes(state.q.toLowerCase())) return false;
+      }
+      return true;
+    });
+    if(state.sort==="time") recs.sort((a,b)=>(b.submitted_at||"").localeCompare(a.submitted_at||""));
+    else if(state.sort==="completeness") recs.sort((a,b)=>(b.completeness||0)-(a.completeness||0));
+    else recs.sort((a,b)=>ck(a.challenge).localeCompare(ck(b.challenge))||a.student.localeCompare(b.student));
+    return recs;
+  }
+  function renderTable(){
+    const recs = tableRows();
+    $("#listCount").textContent = `${recs.length} / ${scoped().length} 条`;
+    $("#tableEmpty").style.display = recs.length ? "none" : "block";
+    $("#table tbody").innerHTML = recs.map((r,i)=>`
+      <tr data-i="${i}">
+        <td><b>${esc(r.student)}</b><br><span class="src">${esc(r.source_type)}</span></td>
+        <td><b>${esc(r.challenge)}</b></td>
+        <td><span class="pill ${r.status}">${LABEL[r.status]}</span></td>
+        <td class="num">${r.completeness==null?"—":(r.completeness*100).toFixed(0)+"%"}</td>
+        <td class="num">${r.required_present}/${r.required_total}</td>
+        <td class="num">${r.file_count}</td>
+        <td class="muted">${esc((r.submitted_at||"—").replace("T"," ").slice(0,16))}</td>
+        <td>${(r.missing||[]).slice(0,3).map(m=>`<span class="chip">${esc(NICE[m]||m)}</span>`).join(" ")}${(r.missing||[]).length>3?` <span class="muted">+${r.missing.length-3}</span>`:""}${!(r.missing||[]).length?'<span class="muted">—</span>':""}</td>
+        <td class="muted" style="max-width:260px;overflow:hidden;text-overflow:ellipsis">${esc(r.path)}</td>
+      </tr>`).join("");
+    document.querySelectorAll("#table tbody tr").forEach(tr=>{
+      tr.addEventListener("click",()=>{ const r = recs[+tr.dataset.i]; openRecord(r.student, r.challenge); });
+    });
+  }
+
+  function refresh(){ renderKpis(); renderMatrix(); renderMissing(); renderDonut(); renderTable(); renderTasks(); }
+
+  /* ---------- 抽屉 ---------- */
+  function fileUrl(path){
+    const root = (DATA.meta&&DATA.meta.scan_root)||"";
+    const full = (root+"/"+path).replace(/\\/g,"/");
+    return "file:///" + encodeURI(String(full).replace(/^\//,""));
+  }
+  function setDrawer(open){
+    $("#drawer").classList.toggle("on",open); $("#scrim").classList.toggle("on",open);
+    $("#drawer").setAttribute("aria-hidden",open?"false":"true");
+  }
+  function openRecord(student, challenge){
+    const rec = RECORDS.find(r=>r.student===student && r.challenge===challenge);
+    if(!rec) return;
+    const c = CHALLENGES.find(x=>x.id===challenge) || {title:"",required:[],manifest_source:""};
+    $("#dTitle").textContent = `${student} · ${challenge}`;
+    $("#dSub").textContent = `${c.title}　｜　${rec.source_type}　｜　${LABEL[rec.status]}`;
+    const hitFiles = rec.file_hits || {};
+    const groups = {};
+    rec.files.forEach(f=>{ (groups[f.category] = groups[f.category]||[]).push(f); });
+    const html = `
+      <div class="grp">
+        <h4>必交件核对 <span class="muted" style="font-weight:400">${rec.required_present}/${rec.required_total}${rec.completeness==null?"（该挑战无清单）":""}</span></h4>
+        <div class="filelist">
+          ${c.required.map(r=>{
+            const f = hitFiles[r.label];
+            return `<a href="${f? fileUrl(rec.path+"/"+f):"#"}" class="${f?"":"miss"}" ${f?"":"data-miss=1"}>
+              <span style="color:inherit">${f?"✅":"❌"} ${esc(r.label)}</span>
+              <span>${f?esc(f):"缺失"}</span></a>`;
+          }).join("")}
+        </div>
+      </div>
+      <div class="grp">
+        <h4>提交文件（${rec.files.length}）<span class="muted" style="font-weight:400">点击可打开</span></h4>
+        <div class="filelist">
+          ${rec.files.slice(0,40).map(f=>`<a href="${fileUrl(rec.path+"/"+f.filename)}"><span style="color:inherit">${esc(f.filename.split("/").pop())}</span><span>${esc(f.category)}</span></a>`).join("")}
+          ${rec.files.length>40?`<a class="muted">… 其余 ${rec.files.length-40} 个文件请在目录中查看</a>`:""}
+        </div>
+      </div>
+      <div class="grp">
+        <h4>记录信息</h4>
+        <div class="kv">
+          <b>提交时间</b><span>${esc((rec.submitted_at||"—").replace("T"," ").slice(0,19))} <span class="muted">（mtime 近似）</span></span>
+          <b>完整度</b><span>${rec.completeness==null?"—":(rec.completeness*100).toFixed(0)+"%"}　必交件 ${rec.required_present}/${rec.required_total}　文件 ${rec.file_count} 个</span>
+          <b>AI 日志</b><span>${rec.has_ai_log?"✅ 已提交":"❌ 缺失（无此项无法评审）"}</span>
+          <b>缺失项</b><span>${(rec.missing||[]).length?rec.missing.map(m=>`<span class="chip">${esc(NICE[m]||m)}</span>`).join(" "):"—"}</span>
+          <b>备注</b><span>${esc(rec.notes||"无")}</span>
+        </div>
+      </div>
+      <div class="grp">
+        <h4>原始目录</h4>
+        <div class="pathbox">${esc(rec.path)}</div>
+        <a class="openbtn" href="${fileUrl(rec.path)}">在资源管理器中打开 ›</a>
+      </div>`;
+    $("#dBody").innerHTML = html;
+    document.querySelectorAll("#dBody a[data-miss]").forEach(a=>a.addEventListener("click",e=>e.preventDefault()));
+    setDrawer(true);
+  }
+  function openStudent(name){
+    const rs = RECORDS.filter(r=>r.student===name && isReal(r));
+    if(!rs.length) return;
+    $("#dTitle").textContent = name;
+    $("#dSub").textContent = `${rs.length} 条提交 · 平均完整度 ${(rs.reduce((a,r)=>a+(r.completeness||0),0)/rs.length*100).toFixed(0)}%`;
+    $("#dBody").innerHTML = `
+      <div class="grp"><h4>提交清单</h4><div class="filelist">
+      ${rs.sort((a,b)=>ck(a.challenge).localeCompare(ck(b.challenge))).map(r=>`
+        <a href="#" data-student="${esc(name)}" data-challenge="${esc(r.challenge)}">
+          <span style="color:inherit">${esc(r.challenge)}　<span class="muted">${esc((CHALLENGES.find(c=>c.id===r.challenge)||{}).title||"")}</span></span>
+          <span>${LABEL[r.status]} · ${r.required_present}/${r.required_total}</span></a>`).join("")}
+      </div></div>`;
+    $("#dBody").querySelectorAll("a[data-challenge]").forEach(a=>a.addEventListener("click",e=>{
+      e.preventDefault(); openRecord(a.dataset.student,a.dataset.challenge);
+    }));
+    setDrawer(true);
+  }
+  $("#dClose").addEventListener("click",()=>setDrawer(false));
+  $("#scrim").addEventListener("click",()=>setDrawer(false));
+  document.addEventListener("keydown",e=>{ if(e.key==="Escape") setDrawer(false); });
+
+  /* ---------- 交互 ---------- */
+  function setScope(scope){
+    state.scope = scope;
+    $("#scopeReal").classList.toggle("on",scope==="real");
+    $("#scopeAll").classList.toggle("on",scope==="all");
+    refresh();
+  }
+  document.querySelectorAll(".scope button").forEach(b=>b.addEventListener("click",()=>setScope(b.dataset.scope)));
+  $("#fChallenge").innerHTML = `<option value="">全部挑战</option>` +
+    CHALLENGES.map(c=>`<option value="${esc(c.id)}">${esc(c.id)} · ${esc(c.title)}</option>`).join("");
+  $("#fChallenge").addEventListener("change",e=>{ state.challenge = e.target.value; renderTable(); });
+  $("#fStatus").addEventListener("change",e=>{ state.status = e.target.value; renderTable(); });
+  $("#q").addEventListener("input",e=>{ state.q = e.target.value.trim(); renderTable(); });
+  document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{
+    document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("on"));
+    b.classList.add("on"); state.sort = b.dataset.sort; renderTable();
+  }));
+
+  /* ---------- hash 直达（方便截图/分享） ---------- */
+  function applyHash(){
+    const h = location.hash.replace(/^#/,"");
+    if(!h) return;
+    const p = new URLSearchParams(h);
+    if(p.get("scope")==="all") setScope("all");
+    if(p.get("student")) openStudent(p.get("student"));
+    if(p.get("challenge")){ openRecord(p.get("student")||"刘衡慧", p.get("challenge")); }
+  }
+
+  renderKpis(); renderInsights(); refresh();
+  window.addEventListener("load",applyHash);
+})();
+</script>
+</body>
+</html>
